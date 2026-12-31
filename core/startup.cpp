@@ -7,7 +7,7 @@ extern "C" {
 
 extern void handle_reset();
 
-void default_handler() { while (1); };
+void default_handler() { while (1); }
 [[gnu::weak, gnu::alias("default_handler")]] void handle_nmi();
 [[gnu::weak, gnu::alias("default_handler")]] void handle_hard_fault();
 [[gnu::weak, gnu::alias("default_handler")]] void handle_mem_mgmt_fault();

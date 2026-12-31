@@ -1,4 +1,8 @@
-extern "C"
+extern "C" {
+
+[[noreturn]]
 void start() {
-    return;
+    while(true);
 }
+
+} // extern "C"

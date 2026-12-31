@@ -12,8 +12,9 @@ extern std::uintptr_t _data_start;
 extern std::uintptr_t _data_end;
 extern std::uintptr_t _bss_start;
 extern std::uintptr_t _bss_end;
-void start();
+[[noreturn]] void start();
 
+[[noreturn]]
 void handle_reset() {
 
     std::ptrdiff_t data_size = (&_data_end - &_data_start) * sizeof(std::uintptr_t);
