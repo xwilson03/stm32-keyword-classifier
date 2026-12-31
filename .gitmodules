@@ -1,0 +1,6 @@
+[submodule "cmsis-core"]
+	path = subs/cmsis-core
+	url = git@github.com:STMicroelectronics/cmsis-core.git
+[submodule "cmsis-device-f4"]
+	path = subs/cmsis-device-f4
+	url = git@github.com:STMicroelectronics/cmsis-device-f4.git

@@ -3,6 +3,7 @@ add_executable(main
     handlers.cpp
     runtime.cpp
 )
+target_link_libraries(main cmsis_f411)
 
 set(LINKER_SCRIPT ${PROJECT_SOURCE_DIR}/linker/stm32f411.ld)
 

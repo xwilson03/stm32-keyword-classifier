@@ -29,4 +29,5 @@ add_link_options(
     -mthumb
 )
 
+add_subdirectory(subs)
 add_subdirectory(core)
