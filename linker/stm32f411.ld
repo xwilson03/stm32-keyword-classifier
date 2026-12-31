@@ -28,6 +28,7 @@ SECTIONS {
     .data : {
         . = ALIGN(4);
         _data_start = .;
+        _data_load = LOADADDR(.data);
 
         *(.data)
 
