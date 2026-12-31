@@ -15,6 +15,8 @@ add_compile_options(
     -fno-exceptions
     -fno-rtti
     -ffreestanding
+    -ffunction-sections
+    -fdata-sections
 
     -mcpu=cortex-m4
     -mthumb
@@ -22,7 +24,7 @@ add_compile_options(
 
 add_link_options(
     -nostartfiles
-
+    -Wl,--gc-sections
     -mcpu=cortex-m4
     -mthumb
 )
