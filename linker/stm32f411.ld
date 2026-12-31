@@ -1,17 +1,20 @@
-ENTRY (reset_handler)
+ENTRY (handle_reset)
 
 MEMORY {
     FLASH (rx): ORIGIN = 0x08000000, LENGTH = 512K
     SRAM (rwx): ORIGIN = 0x20000000, LENGTH = 128K
 }
 
+_stack_start = ORIGIN(SRAM);
+_stack_end   = _stack_start + LENGTH(SRAM);
+
 SECTIONS {
 
-    .isr_vector: {
-        KEEP(*(.isr_vector))
+    .ivt : {
+        KEEP(*(.ivt))
     } >FLASH
 
-    .text: {
+    .text : {
         . = ALIGN(4);
         _text_start = .;
 
@@ -22,7 +25,7 @@ SECTIONS {
         _text_end = .;
     } >FLASH
 
-    .data: {
+    .data : {
         . = ALIGN(4);
         _data_start = .;
 
@@ -32,7 +35,7 @@ SECTIONS {
         _data_end = .;
     } >SRAM AT> FLASH
 
-    .bss: {
+    .bss : {
         . = ALIGN(4);
         _bss_start = .;
 
