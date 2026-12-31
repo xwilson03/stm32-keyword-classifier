@@ -25,6 +25,16 @@ SECTIONS {
         _text_end = .;
     } >FLASH
 
+    .init_array : {
+        . = ALIGN(4);
+        _init_array_start = .;
+
+        *(.init_array)
+
+        . = ALIGN(4);
+        _init_array_end = .;
+    } >FLASH
+
     .data : {
         . = ALIGN(4);
         _data_start = .;
