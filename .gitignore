@@ -1,0 +1,6 @@
+# artifacts
+.build
+.install
+
+# editor config
+.nvim*
